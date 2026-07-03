@@ -1,0 +1,26 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Config Collector Bot v4.0 — requirements.txt
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Core Telegram bot framework (with job-queue / APScheduler support)
+python-telegram-bot[job-queue]==22.6
+
+# Async HTTP client + web server
+# aiohttp.web (v4.0) runs the subscription endpoint on the same event loop
+aiohttp==3.13.5
+
+# Async SQLite driver
+aiosqlite==0.20.0
+
+# aiodns REMOVED in v2.4 — incompatible with aiohttp==3.13.5 TCPConnector
+# (TypeError: Channel.getaddrinfo() argument count mismatch)
+# DNS resolution uses asyncio.getaddrinfo() — built-in, zero dependencies
+
+# GeoIP2 country detection (optional — works without the .mmdb file)
+geoip2==4.8.0
+
+# Retry logic with exponential back-off
+tenacity==9.0.0
+
+# pytz REMOVED — replaced by Python 3.9+ built-in zoneinfo
+# hmac / hashlib / base64 — all built-in, no extra package needed
